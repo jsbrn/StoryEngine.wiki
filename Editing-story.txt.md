@@ -65,7 +65,7 @@ and you'll get a nice button in the corner labelled "Continue" that takes the pl
 
 ## Choices
 
-To give the player a choice after reading a page, use the `choice` header. This header is different than `next` because you are defining a page to link to if the choice is selected, and you can list multiple choices.
+To give the player a choice after reading a page, use the `choice` header. This header is different from `next` because you are defining a page to link to if the choice is selected, and you can list multiple choices.
 
 Suppose on page 1 you want the player to go either left or right. Going left takes them to page 2, and going right takes them to page 3. Just write:
 
@@ -78,5 +78,31 @@ end
 
 You can give the player only one choice but there is not much of a reason to do so.
 
+### Timed choices
 
+Some choices are time sensitive. Using the `timer` header, you can define the number of seconds given to make the choice, and what page the game defaults to if time runs out and no choice is made.
+
+```
+page 1:
+    choice -> 2: Go left
+    choice -> 3: Go right
+    timer -> 4: 15.5
+end
+```
+
+The example above gives the player 15 seconds to pick either left or right, or else it will default to page 4 (whatever that is). Decimal numbers must be explicit in their definitions. For example, `0.5` is allowed but `.5` is not. There is no special reason for this other than I am lazy.
+
+## Conditionals
+
+Sometimes you do not want to show a choice or a line of dialogue if the player has (or hasn't) made a certain choice. When a choice is made (through player interaction or a timeout), it is recorded in the game. Choices are not zero-indexed, so the first (1st) choice on a page is always the one first defined.
+
+To reference the first choice on the first page, for example, write this: `p1c1`. To ensure that a line is only added if that choice has been made, add `[p1c1]` to the end of it. For example:
+
+`    text: You chose the first choice on the first page. [p1c1]`
+
+You can list multiple choices that need to have been made before the line will show:
+
+`    text: You chose the first choice on the first page AND the second. [p1c1 p2c1]`
+
+I do not have any OR capabilities implemented, sadly. I'm working on it.
 
