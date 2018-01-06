@@ -1,0 +1,84 @@
+# Using the markup language in story.txt
+
+## Pages
+
+`story.txt` is essentially just a list of pages. Pages must be numbered, and the numbers must start at 1.
+
+```
+page 1:
+
+end
+
+page 2:
+
+end
+```
+
+From there, you can fill these pages with text, choices, and so on. Keep reading to find out how!
+
+## Indentation
+
+I have strict indentation rules for two reasons: it makes it much easier to parse individual lines, and it keeps `story.txt` looking clean and organized.
+
+* Page headers (`page #:`) must be in the very first tab alignment, as seen above. Same with their associated `end` line.
+* All sub-lines within a page _must_ be prefixed by a single tab character, as seen below. *Absolutely no spaces.* No 4-space tabs, and _especially_ no 2 (or 3)-space tabs. I hate those.
+* Line headers (ex. `text:`) must be followed by a space, and conditionals at the end of the line must be prefixed by a space.
+
+I'll show examples below. Please note that I am forced to use spaces instead of tabs while editing this wiki page.
+
+## Text
+
+If you want to write something to be displayed on the page, use the `text` header.
+
+```
+page 1:
+    text: Once upon a time
+end
+```
+
+This will create a page with a single line of text that says "Once upon a time".
+
+Writing `    text:Once upon a time...` will fail. As mentioned above, the spacing is mandatory. Note that writing the same thing but with two spaces after `text:` will result in a page that opens with "` `Once upon a time".
+
+Text is concatenated, so having two lines like this:
+
+```
+page 1:
+    text: Once upon a time
+    text:  there was a little man
+end
+```
+
+will result in a page that says "Once upon a time there was a little man" on one line. If you want to add a line break, simply write "\n" where you want the break to occur. For example: `Once upon a time`**\n**`there was a little man`.
+
+## Next
+
+The `next` header is used to define what the next page is in the story. Page 1 will usually go to page 2, but you have the freedom to link it to whatever page you wish.
+
+Simply type:
+
+```
+page 1:
+    next -> 2: Continue
+end
+```
+
+and you'll get a nice button in the corner labelled "Continue" that takes the player to page 2 when pressed. The single spacing around the arrow operator (`->`) is mandatory. The arrow operator indicates a link to the specified page number and is used by a few other header types.
+
+## Choices
+
+To give the player a choice after reading a page, use the `choice` header. This header is different than `next` because you are defining a page to link to if the choice is selected, and you can list multiple choices.
+
+Suppose on page 1 you want the player to go either left or right. Going left takes them to page 2, and going right takes them to page 3. Just write:
+
+```
+page 1:
+    choice -> 2: Go left
+    choice -> 3: Go right
+end
+```
+
+You can give the player only one choice but there is not much of a reason to do so.
+
+
+
