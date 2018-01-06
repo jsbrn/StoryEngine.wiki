@@ -1,1 +1,1 @@
-Welcome to the StoryEngine wiki!
+See the sidebar for a tutorial on how to edit `story.txt`.
