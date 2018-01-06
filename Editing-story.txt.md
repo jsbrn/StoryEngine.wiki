@@ -1,5 +1,3 @@
-# Using the markup language in story.txt
-
 ## Pages
 
 `story.txt` is essentially just a list of pages. Pages must be numbered, and the numbers must start at 1.
