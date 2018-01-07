@@ -36,7 +36,7 @@ end
 
 This will create a page with a single line of text that says "Once upon a time".
 
-Writing `    text:Once upon a time...` will fail. As mentioned above, the spacing is mandatory. Note that writing the same thing but with two spaces after `text:` will result in a page that opens with "` `Once upon a time".
+Writing `    text:Once upon a time` will fail. As mentioned above, the spacing is mandatory. Note that writing the same thing but with two spaces after `text:` will result in a page that opens with "` `Once upon a time".
 
 Text is concatenated, so having two lines like this:
 
