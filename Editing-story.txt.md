@@ -94,7 +94,7 @@ The example above gives the player 15.5 seconds to pick either left or right, or
 
 ## Conditionals
 
-Sometimes you do not want to show a choice or a line of dialogue if the player has (or hasn't) made a certain choice. When a choice is made (through player interaction or a timeout), it is recorded in the game. Choices are not zero-indexed, so the first (1st) choice on a page is always the one first defined.
+Sometimes you only want to show a choice or a line of dialogue if the player has (or hasn't) made a certain choice. When a choice is made (through player interaction or a timeout), it is recorded in the game. Choices are not zero-indexed, so the first (1st) choice on a page is always the one first defined.
 
 To reference the first choice on the first page, for example, write this: `p1c1`. To ensure that a line is only added if that choice has been made, add `[p1c1]` to the end of it. For example:
 
