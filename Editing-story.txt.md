@@ -116,7 +116,8 @@ Keep in mind the spacing requirements. The conditional bracket _must_ be prefixe
 
 I do not have OR functionality implemented yet.
 
-## Variables
+## Variables (section incomplete)
 
 Setting a global variable: `    set<varname>: value`
+
 Getting a global variable: `get<varname>` (is replaced with 'value' before line is processed)
