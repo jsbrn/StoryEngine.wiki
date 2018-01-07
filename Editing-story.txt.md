@@ -172,4 +172,6 @@ Now that you can set and retrieve variables, it seems fitting that you will some
 
 When you use the `input` header, it tells the game to display a textbox for the player to type in. You can customize this in 3 ways: you can change the variable name the player input is stored as, set the page to link to when the player presses ENTER, and change the text shown in the box when nothing has been typed.
 
-As an example, if you want to give the player a textbox to enter their name, and then send them to page 2, you might write something like this: `input<name> -> 2: Enter your name...`. `Enter your name...` is the text shown when nothing is typed, and is entirely optional.
+As an example, if you want to give the player a textbox to enter their name, and then send them to page 2, you might write something like this: `input<name> -> 2: Enter your name...`. 
+
+`Enter your name...` is the text shown when nothing is typed, and is entirely optional.
