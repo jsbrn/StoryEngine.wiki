@@ -1,6 +1,6 @@
 ## Pages
 
-`story.txt` is essentially just a list of pages. Pages must be numbered, and the numbers must start at 1.
+`story.txt` defines a list of pages. Pages must be numbered, and the numbers must start at 1.
 
 ```
 page 1:
