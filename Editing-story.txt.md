@@ -47,7 +47,9 @@ page 1:
 end
 ```
 
-will result in a page that says "Once upon a time there was a little man" on one line. If you want to add a line break, simply write "\n" where you want the break to occur. For example: `Once upon a time`**\n**`there was a little man`.
+will result in a page that says "Once upon a time there was a little man" on one line. If you want to add a line break, simply write "\n" where you want the break to occur. For example: `Once upon a time`
+`\n`
+`there was a little man`.
 
 ## Next
 
@@ -118,6 +120,56 @@ I do not have OR functionality implemented yet.
 
 ## Variables (section incomplete)
 
-Setting a global variable: `    set<varname>: value`
+You can use the `set` and `get` headers to store and retrieve global variables. `set` follows the same rules as the above headers, but `get` can be used anywhere as long as it is used within the scope of a page (you cannot write anything outside of the pages).
 
-Getting a global variable: `get<varname>` (is replaced with 'value' before line is processed)
+Setting variable `name` to `Albert`: `    set<name>: Albert`
+
+Using `name` in a page (example): `    text: My name is get<name>!`
+
+When page 1 is loaded, for example, the game looks for it in `story.txt`. When it finds `page 1:`, it parses each subsequent line until `end` is reached. The following snippet will set `name` to `Vince` when page 1 is loaded, and then display it on the page.
+
+```
+page 1:
+    set<name>: Vince
+    text: My name is get<name>!
+end
+```
+
+Remember: variables are global, so other pages are able to access `name`.
+
+### Advanced `get`
+
+The game replaces any instance of `get` with the value of the specified variable. This means it can even be used with syntax:
+
+```
+page 1:
+    set<header>: text
+    get<header>: Hello!
+end
+```
+
+The variable `header` is set to `text`, and `get<header>` is changed to `text` before the line is parsed. The result is a page that displays "Hello!".
+
+You can also nest `get` functions. The game will start with the innermost `get`. For example:
+
+```
+page 1:
+    set<var>: playername
+    set<playername>: Albert
+    text: My name is get<get<var>>!
+end
+```
+
+`get<`
+`get<var>`
+`>` is replaced with `get<`
+`playername`
+`>`, which is replaced with `Albert`. The result is a page that displays "My name is Albert!".
+
+## Input
+
+Now that you can set and retrieve variables, it seems fitting that you will sometimes need the player to enter their own values, like when they enter their name. The `input` header addresses this problem, and it combines all of the syntax introduced above, namely `<>` brackets and the `->` operator.
+
+When you use the `input` header, it tells the game to display a textbox for the player to type in. You can customize this in 3 ways: you can change the variable name the player input is stored as, set the page to link to when the player presses ENTER, and change the text shown in the box when nothing has been typed.
+
+As an example, if you want to give the player a textbox to enter their name, and then send them to page 2, you might write something like this: `input<name> -> 2: Enter your name...`. `Enter your name...` is the text shown when nothing is typed, and is entirely optional.
