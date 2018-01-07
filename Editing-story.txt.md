@@ -51,7 +51,7 @@ will result in a page that says "Once upon a time there was a little man" on one
 
 ## Next
 
-The `next` header is used to define what the next page is in the story. Page 1 will usually go to page 2, but you have the freedom to link it to whatever page you wish.
+The `next` header is used to link to the next page.
 
 Simply type:
 
@@ -76,7 +76,7 @@ page 1:
 end
 ```
 
-You can give the player only one choice but there is not much of a reason to do so.
+You can give the player only one choice but there is not much of a reason to do so. You can define a next page alongside choices, but there's no reason to do that either.
 
 ### Timed choices
 
@@ -90,7 +90,7 @@ page 1:
 end
 ```
 
-The example above gives the player 15 seconds to pick either left or right, or else it will default to page 4 (whatever that is). Decimal numbers must be explicit in their definitions. For example, `0.5` is allowed but `.5` is not. There is no special reason for this other than I am lazy.
+The example above gives the player 15.5 seconds to pick either left or right, or else it will default to page 4 (whatever that is). Decimal numbers must be explicit in their definitions. For example, `0.5` is allowed but `.5` is not. There is no special reason for this other than I am lazy.
 
 ## Conditionals
 
@@ -104,5 +104,14 @@ You can list multiple choices that need to have been made before the line will s
 
 `    text: You chose the first choice on the first page AND the second. [p1c1 p2c1]`
 
-I do not have any OR capabilities implemented, sadly. I'm working on it.
+You can also consider whether a choice has NOT been made:
 
+`    text: You did not choose the first choice on the first page. [!p1c1]`
+
+`    text: You did not choose the first or second choice on the first page. [!p1c1 !p1c2]`
+
+Lastly, if no choice was made on a page, the game will store this as "choice 0" for that page. You can therefore check if no choice was made (on the first page, for example) by writing `[p1c0]`, or if ANY choice was made by writing `[!p1c0]`.
+
+Keep in mind the spacing requirements. The conditional bracket _must_ be prefixed by a single space: ` [p1c1]`.
+
+I do not have OR functionality implemented yet.
