@@ -18,7 +18,7 @@ From there, you can fill these pages with text, choices, and so on. Keep reading
 
 I have strict indentation rules for two reasons: it makes it much easier to parse individual lines, and it keeps `story.txt` looking clean and organized.
 
-* Page headers (`page #:`) must be in the very first tab alignment, as seen above. Same with their associated `end` line.
+* Page headers (ex. `page 1:`) must be in the very first tab alignment, as seen above. Same with their associated `end` line.
 * All sub-lines within a page _must_ be prefixed by a single tab character, as seen below. *Absolutely no spaces.* No 4-space tabs, and _especially_ no 2 (or 3)-space tabs. I hate those.
 * Line headers (ex. `text:`) must be followed by a space, and conditionals at the end of the line must be prefixed by a space.
 
