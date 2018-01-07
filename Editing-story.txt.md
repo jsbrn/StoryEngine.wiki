@@ -112,7 +112,7 @@ You can also consider whether a choice has NOT been made:
 
 Lastly, if no choice was made on a page, the game will store this as "choice 0" for that page. You can therefore check if no choice was made (on the first page, for example) by writing `[p1c0]`, or if ANY choice was made by writing `[!p1c0]`.
 
-Keep in mind the spacing requirements. The conditional bracket _must_ be prefixed by a single space: ` [p1c1]`.
+Keep in mind the spacing requirements. The conditional bracket _must_ be prefixed by a single space.
 
 I do not have OR functionality implemented yet.
 
