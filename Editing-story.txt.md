@@ -115,3 +115,8 @@ Lastly, if no choice was made on a page, the game will store this as "choice 0" 
 Keep in mind the spacing requirements. The conditional bracket _must_ be prefixed by a single space: ` [p1c1]`.
 
 I do not have OR functionality implemented yet.
+
+## Variables
+
+Setting a global variable: `    set<varname>: value`
+Getting a global variable: `get<varname>` (is replaced with 'value' before line is processed)
