@@ -51,6 +51,19 @@ will result in a page that says "Once upon a time there was a little man" on one
 `\n`
 `there was a little man`.
 
+##Background images
+
+Pages can have background images displayed behind the text to increase the reader's immersion. Currently, only `.png` files are supported. Use the `image` header to add a background image to the page:
+
+`    image: path/to/img.png`
+
+You can list multiple images, and the page will cycle through them.
+
+`    image: image1.png`
+`    image: image2.png`
+
+Soon, I will add support for background audio.
+
 ## Next
 
 The `next` header is used to link to the next page.
