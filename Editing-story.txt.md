@@ -51,7 +51,7 @@ will result in a page that says "Once upon a time there was a little man" on one
 `\n`
 `there was a little man`.
 
-##Background images
+## Background images
 
 Pages can have background images displayed behind the text to increase the reader's immersion. Currently, only `.png` files are supported. Use the `image` header to add a background image to the page:
 
