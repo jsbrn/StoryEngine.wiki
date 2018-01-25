@@ -102,23 +102,29 @@ To reference the first choice on the first page, for example, write this: `p1c1`
 
 `    text: You chose the first choice on the first page. [p1c1]`
 
-You can list multiple choices that need to have been made before the line will show:
+You can list multiple choices within the brackets, separated by commas. This functions as an OR statement:
 
-`    text: You chose the first choice on the first page AND the second. [p1c1 p2c1]`
+`    text: You chose the first choice on the first page OR the second. [p1c1, p2c1]`
+
+You can add another set of brackets, with more choices listed in them. This functions as an AND statement:
+
+`    text: You chose the first choice on page 1 AND 2. [p1c1] [p2c1]`
+
+`    text: You chose either the first or second choice on page 1, AND the first choice on the second page. [p1c1, p1c2] [p2c1]`
 
 You can also consider whether a choice has NOT been made:
 
 `    text: You did not choose the first choice on the first page. [!p1c1]`
 
-`    text: You did not choose the first or second choice on the first page. [!p1c1 !p1c2]`
+`    text: On both page 1 and 2, you did not choose choice 1. [!p1c1, !p2c1]`
 
 Lastly, if no choice was made on a page, the game will store this as "choice 0" for that page. You can therefore check if no choice was made (on the first page, for example) by writing `[p1c0]`, or if ANY choice was made by writing `[!p1c0]`.
 
-Keep in mind the spacing requirements. The conditional bracket _must_ be prefixed by a single space.
+Keep in mind the spacing requirements. The opening conditional brackets _must_ be prefixed by a single space.
 
 I do not have OR functionality implemented yet.
 
-## Variables (section incomplete)
+## Variables
 
 You can use the `set` and `get` headers to store and retrieve global variables. `set` follows the same rules as the above headers, but `get` can be used anywhere as long as it is used within the scope of a page (you cannot write anything outside of the pages).
 
