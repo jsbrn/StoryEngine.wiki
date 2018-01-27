@@ -59,10 +59,25 @@ Pages can have background images displayed behind the text to increase the reade
 
 You can list multiple images, and the page will cycle through them.
 
-`    image: image1.png`
-`    image: image2.png`
+```    
+image: image1.png
+image: image2.png
+```
 
-Soon, I will add support for background audio.
+## Background audio
+
+As well as images, you can also include audio files in your page. Currently, only `.wav` and `.ogg` files are supported, but using `.ogg` is preferred due to the small file sizes. When the page is loaded, it will begin playing the audio tracks you specify. To have a track play on repeat (until the next page, of course), use the `audioloop` header.
+
+`    audio: path/to/audio.ogg`
+
+`    audioloop: path/to/audio.ogg`
+
+Similar to images, you can list multiple audio files. The page will play them at the same time, overlapping.
+
+```
+audioloop: sadsong.ogg
+audioloop: rain.ogg
+```
 
 ## Next
 
